@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that for every positive integer $m$ there is a positive integer $n$ such that $(m+n)\\mid\\bigl(p(m)+p(n)\\bigr)$.",
+      "id": "part-i",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∃ n : ℕ, 0 < n ∧\n    (m + n) ∣ (sunPartitionNumber m + sunPartitionNumber n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $m$",
+      "id": "positive-input",
+      "lean_fragment": "∀ m : ℕ, 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a positive integer $n$",
+      "id": "positive-witness",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p(k)$ be the number of partitions of the positive integer $k$ into positive integer parts, with order ignored and repetitions allowed.",
+      "id": "partition-count",
+      "lean_fragment": "noncomputable def sunPartitionNumber (k : ℕ) : ℕ :=\n  Fintype.card (Nat.Partition k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(m+n)\\mid",
+      "id": "divisor-sum",
+      "lean_fragment": "(m + n) ∣",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p(m)+p(n)",
+      "id": "dividend-sum",
+      "lean_fragment": "sunPartitionNumber m + sunPartitionNumber n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(m+n)\\mid\\bigl(p(m)+p(n)\\bigr)$",
+      "id": "divisibility",
+      "lean_fragment": "(m + n) ∣ (sunPartitionNumber m + sunPartitionNumber n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-08a0eace06bf71518db5b5706a6cd9afe009ea60",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formalizes the first part of the conjecture. It counts partitions into positive integer parts, allowing repeats and ignoring order. For every positive integer given, it requires a positive integer that satisfies the divisibility condition.",
+      "credit": "Zhi-Wei Sun posed the first part of Conjecture 4.11 on 2 October 2014. In Remark 4.11, he chooses thirteen for the given integer five. Their partition numbers add up to one hundred and eight, which is divisible by eighteen, the sum of the two integers.",
+      "motivation": "Sun asks whether, given any positive integer, one can choose a second positive integer so that the sum of their partition numbers is a multiple of the sum of the two integers.",
+      "statement": "Prove or disprove that for every positive integer $m$ there is a positive integer $n$ such that $(m+n)\\mid\\bigl(p(m)+p(n)\\bigr)$.",
+      "title": "Sun’s Conjecture 4.11(i) on divisibility of a sum of partition numbers"
+    },
+    "zh": {
+      "contribution": "Lean 命题完整表达了猜想的第一问。分拆的部件均为正整数，可以重复，计数时忽略次序。对每个给定的正整数，命题要求存在一个满足整除条件的正整数。",
+      "credit": "孙智伟于 2014 年 10 月 2 日提出猜想 4.11 的第一问。他在附注 4.11 中以五为给定的正整数，选取十三作为见证。两数的分拆数之和为一百零八，能被两数之和十八整除。",
+      "motivation": "孙智伟问，给定任意一个正整数，能否选出一个正整数，使两数的分拆数之和能被两数之和整除。",
+      "statement": "证明或否证下列断言。对每个正整数 $m$，存在正整数 $n$，使得 $(m+n)\\mid\\bigl(p(m)+p(n)\\bigr)$。",
+      "title": "分拆数之和的整除性（孙智伟猜想 4.11(i)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032802-905F-PartitionNumberSumDivisibility",
+  "review_scope": {
+    "boundary_cases": "m=0 时正性前提为假，n=0 不能满足正性合取。计数函数可取参数 0，但整除结论只在正参数上提出义务。m=n=1 合法，p(1)+p(1)=2。",
+    "correspondence": {
+      "conclusion": "每个正整数 m 都存在正整数 n，使两个分拆数之和 p(m)+p(n) 被输入之和 m+n 整除。",
+      "correspondence": "README 第 5 行与登记中英文题面保留先全称再存在的顺序及整除方向。第 13 行与两种语言的定义一致。Target 第 4–5 行定义 p，第 8–9 行给出带正性条件的量词和整除式。",
+      "definitions": "Nat.Partition k 用多重集表示部件，要求每个部件为正且部件总和为 k。Fintype.card 取全部这类分拆的个数，得到原文 p(k)。",
+      "hypotheses": "m 是任意正整数。对每个 m 选取的见证 n 也须为正。p 由共用引子确定。",
+      "reviewer": "site-review-ypJvc6Vb_drCFNuz-cqILWSsGdgdloUXuInfdB-8H58",
+      "scope": "第 (i) 款是闭合的全称存在命题，使用 4.11 引子中的定义。第 (ii) 款重新量化 m 和 n 并检验 (m+n)∣p(mn)。附注为两款各给一组算例。 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "source_statement": "固定 arXiv:1309.1679v9 第 4 节第 17 页给出孙智伟于 2014 年 10 月 2 日提出的 Conjecture 4.11。第 (i) 款的整句为 “For any m ∈ Z⁺, there is a positive integer n such that m + n divides p(m) + p(n).” 同一条目的引子规定 p(k) 为正整数 k 的无序正部件分拆数，允许部件重复。 https://arxiv.org/pdf/1309.1679v9#page=17"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 Nat.Partition 的 Fintype 实例、Fintype.card、自然数严格序、加法和整除。乘法用于解释整除所要求的倍数。",
+    "domains": "正整数借助 ℕ 上的 0<m 与 0<n 表示。分拆个数及两个和取自然数值。因为除数和被除数均为正，自然数整除等价于同值整数的整除。",
+    "nonvacuity": "每个正整数 k 的单部件分拆 {k} 使 p(k)≥1。取 m=n=1 得到 2∣2。原文例取 m=5、n=13，得到 18∣108。 https://arxiv.org/pdf/1309.1679v9#page=17",
+    "preparer": "site-publication-08a0eace06bf71518db5b5706a6cd9afe009ea60",
+    "reviewer": "site-review-ypJvc6Vb_drCFNuz-cqILWSsGdgdloUXuInfdB-8H58",
+    "source_sha256": "aa7049ee369511b2c40b3e7c6bd1a9894d5f346d594cf1189a28ab98f98e1412",
+    "target_digest": "2bf283dba87e49fc0055f7bb3c29891cf51d3af6ae93bdee19646a65052cb5e9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "arXiv v9, Section 4, p. 17, Conjecture 4.11(i), posed 2 October 2014",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the conjecture on 2 October 2014 and gave a witness for input 5 in Remark 4.11.",
+    "revision": "08a0eace06bf71518db5b5706a6cd9afe009ea60",
+    "sha256": "aa7049ee369511b2c40b3e7c6bd1a9894d5f346d594cf1189a28ab98f98e1412"
+  },
+  "source_digest": "aa7049ee369511b2c40b3e7c6bd1a9894d5f346d594cf1189a28ab98f98e1412",
+  "sources": {
+    "README.md": {
+      "sha256": "aa7049ee369511b2c40b3e7c6bd1a9894d5f346d594cf1189a28ab98f98e1412"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The number of unordered partitions into positive integer parts. -/\nnoncomputable def sunPartitionNumber (k : ℕ) : ℕ :=\n  Fintype.card (Nat.Partition k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∃ n : ℕ, 0 < n ∧\n    (m + n) ∣ (sunPartitionNumber m + sunPartitionNumber n)\n",
+    "state": "preparing",
+    "target_digest": "2bf283dba87e49fc0055f7bb3c29891cf51d3af6ae93bdee19646a65052cb5e9"
+  },
+  "target_id": "proposition"
+}

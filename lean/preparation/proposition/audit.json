@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "同取 m=n=1，第 (i) 款检验 2∣2，成立。第 (ii) 款检验 2∣p(1·1)，因 p(1)=1 而失败。",
+      "clause": "part-i",
+      "conclusion": "证明该 Prop 回答第 (i) 款的肯定方向。否证该 Prop 等价于给出一个正整数 m，并证明所有正整数 n 都无法通过第 (i) 款的整除检验。",
+      "definitions": "wishpool_target_prop 把固定了分拆计数的全称存在断言封装为一个无自由变量的 Prop，对应 README 要求证明或否证的断言。",
+      "dependencies": "闭合命题使用本文件定义的 sunPartitionNumber、自然数严格序、加法和整除，足以表达第 (i) 款。",
+      "hypotheses": "原文引子规定 p(k) 的含义。第 (i) 款的两个参数都取正整数。第 (ii) 款另列一个整除条件。",
+      "nonvacuity": "第 (i) 款既可检验最小参数对 (1,1)，也可检验附注展示的不同取值 (5,13)，后者给出 18∣108。",
+      "quantifiers": "4.11(i) 先对任意正整数 m 量化，再为该 m 取正整数 n。4.11(ii) 另起全称量词，并在自己的命题内引入 n。",
+      "scope_and_credit": "README 第 1、5、9 行定位到孙智伟于 2014 年 10 月 2 日提出的第 (i) 款，第 13 行给出两款共用的定义。 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 时前提为假，该实例不产生找 n 的义务。m=1 是最小的有效输入。",
+      "clause": "positive-input",
+      "conclusion": "每个正 m 都须有合格见证。任何有限组输入上的核验只能证明相应实例。",
+      "definitions": "自然数包括 0，严格不等式 0<m 正好选出自然数的正数部分，对应原文的 ℤ⁺。",
+      "dependencies": "此处依赖 ℕ、严格序、全称量词和蕴含，m 的正性来自当前输入。",
+      "hypotheses": "给定 m 后，m>0 是触发存在结论的全部前提。有效输入没有上界或奇偶限制。",
+      "nonvacuity": "m=1 满足前提，必须检查见证。此时 n=1 给出 p(1)+p(1)=2=m+n。",
+      "quantifiers": "外层 ∀ m 遍历所有自然数，0<m → 只在 m 为正时提出后续存在义务。每个正整数都有唯一的同值正自然数。",
+      "scope_and_credit": "README 第 5 行的全称短语对应 Target 第 8 行和原文对 m 的全称范围。孙智伟在附注选取的 m=5 是其中一个允许的输入。 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n=0 时，合取的正性项为假。n=1 从候选域的下端开始，n=m 在 m>0 时也可接受检验。",
+      "clause": "positive-witness",
+      "conclusion": "每个允许的 m 只需一个使整除式成立的正见证，题目允许多个合格值，也无需统一见证、最小见证或上界。",
+      "definitions": "见证类型是自然数，0<n 把候选限定为正整数。随后整除式中出现的 n 都由这个量词绑定。",
+      "dependencies": "存在量词与合取把自然数严格序检验和整除检验绑定到同一个见证。",
+      "hypotheses": "给定正 m 后，所有 n≥1 都可以作为候选，n=m 也在候选域内。",
+      "nonvacuity": "候选域含有 n=1。附注的 m=5 选 n=13 可同时满足 0<n 和 18∣108。",
+      "quantifiers": "∃ n 位于 ∀ m 和 m>0 的作用域内，允许随 m 选择见证。正性与整除两项对同一个 n 同时成立。",
+      "scope_and_credit": "README 第 5 行的存在短语对应 Target 第 8 行。孙智伟附注中的 n=13 是第 (i) 款对 m=5 的见证。 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 时的分拆为空多重集，但两处有整除义务的调用都满足 k≥1。k=2 有两种分拆 {2} 和 {1,1}，后一种展示重复部件。",
+      "clause": "partition-count",
+      "conclusion": "sunPartitionNumber k 返回全部无序正部件分拆的个数。同一部件可以重复，同一多重集的不同书写次序只贡献一个元素。",
+      "definitions": "把原文的一种分拆送到部件多重集，反向按重数写出各个部件。两边都要求正部件并且总和等于 k，这给出到 Nat.Partition k 的一一对应。Fintype.card 对其计数。",
+      "dependencies": "import Mathlib 提供 Nat.Partition 和它的 Fintype 实例。Fintype.card 取有限基数，noncomputable 指明定义的实现方式。类型和有限实例依照实现回执所引的固定 Mathlib 版本。 https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Enumerative/Partition/Basic.lean#L50 https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Enumerative/Partition/Basic.lean#L198",
+      "hypotheses": "每个出现的部件 j 都满足 1≤j≤k，重数至多为 ⌊k/j⌋。每个固定的 k 只有有限种可能的重数选择。",
+      "nonvacuity": "每个 k≥1 都有单部件分拆 {k}，故计数至少为 1。k=3 时 2+1 和 1+2 都对应同一个多重集 {1,2}。",
+      "quantifiers": "计数函数按每个指标 k 单独定义。目标只在 m>0 与 n>0 时分别以 k=m 和 k=n 提出整除义务。",
+      "scope_and_credit": "README 第 13 行和登记中英定义保留孙智伟在 4.11 引子中的正部件、无序及重复条件。论文第 3 页另以带下标的 pₖ 表示第 k 个素数。 https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "除数的最小值为 2，在 m=n=1 时达到。",
+      "clause": "divisor-sum",
+      "conclusion": "被除数必须是 m+n 的倍数，除数由两个输入直接相加得到。",
+      "definitions": "Target 第 9 行计算自然数和 m+n，并把它放在整除符号左侧，与原文的 m+n divides 对应。",
+      "dependencies": "使用自然数加法和整除关系。将自然数和嵌入整数后仍等于两个参数在整数中的和。",
+      "hypotheses": "m≥1 且 n≥1 给出 m+n≥2，所以除数总为正。",
+      "nonvacuity": "孙智伟的实例 m=5、n=13 给出除数 18。108=18×6，故例中确实使用了这个除数。",
+      "quantifiers": "对给定的 m 和选定的 n，二者之和是本次检验的左操作数。每换一个 n 都按同一式子重算。",
+      "scope_and_credit": "README 第 5 行和 Target 第 9 行都把 m+n 写在整除符号左侧。附注 4.11 将 5+13 写为同余式的模数。 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=n=1 给出 p(1)+p(1)=2，而 p(1·1)=1。m=5、n=13 的第 (i) 款被除数为 108。",
+      "clause": "dividend-sum",
+      "conclusion": "右操作数逐项等于 p(m)+p(n)。第 (ii) 款的被除数则由指标 mn 的一次计数给出。",
+      "definitions": "右操作数是对 m、n 各自计数后相加所得的自然数。p(m)+p(n) 中的括号确定了两个计数的指标。",
+      "dependencies": "本式依赖 sunPartitionNumber 的两次调用和自然数加法，两个加数都是有限基数。",
+      "hypotheses": "两个指标由正性条件保证为正。单部件分拆表明两个计数都至少为 1。",
+      "nonvacuity": "按部件 j 的可用重数枚举分拆，p(k) 是 ∏ⱼ₌₁ᵏ(1+xʲ+x²ʲ+⋯) 中 xᵏ 的系数。对 k=5 和 k=13 分别得到 7 和 101，与附注的两个加数相符。",
+      "quantifiers": "对每一对 m、n 分别计算两个 p 值后相加。第二个指标 n 与用于除数的见证相同。",
+      "scope_and_credit": "README 第 5 行的两个 p 值与 Target 第 9 行的两个计数调用逐项对应。附注第一个算例的两个计数由孙智伟给出。 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=n=1 时乘数为 1。一般情形下 a、b 的正性排除了零除数和零乘数。",
+      "clause": "divisibility",
+      "conclusion": "将自然数的乘法等式嵌入整数即得原文整除。反过来，若整数中 b=a·q，因 a、b 皆正，q 也为正且可作为自然数乘数。两种整除判定因此等价。",
+      "definitions": "令 a=m+n、b=p(m)+p(n)。Lean 的自然数 a∣b 表达存在自然数 q 使 b=a·q，整除方向与原文相同。",
+      "dependencies": "使用自然数的加法、乘法和整除实例。整数解释借助自然数到整数的嵌入及乘法等式中两边的正性。",
+      "hypotheses": "两参数为正给出 a≥2，每个正指标至少有一种分拆，所以 b≥2。",
+      "nonvacuity": "附注的 108≡0 mod 18 对应乘数 6。也有失败的候选，例如 m=n=4 时 p(4)=5，8 无法整除 10，说明条件确实筛选候选。",
+      "quantifiers": "对每个允许的 m，存在同一个正 n 使此关系成立。对这对 m、n，整除本身还意味着存在一个乘数 q。",
+      "scope_and_credit": "README 第 5 行及 Target 第 9 行完整表达孙智伟 4.11(i) 的整除结论。附注的算例具体核查 m=5，猜想量化全部正整数。 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9a4ae3e79a67e60f39917930f7a452e6587bc84523dab83b29c9e0bca8948b8",
+  "repository": "lean4human/L4H-20261215-032802-905F-PartitionNumberSumDivisibility",
+  "reviewer_operation": "site-review-ypJvc6Vb_drCFNuz-cqILWSsGdgdloUXuInfdB-8H58",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接从固定 paper.pdf 提取首页及第 17、18 页。首页署名 Zhi-Wei Sun，题名 Some New Problems in Additive Combinatorics，刊于 Nanjing Univ. J. Math. Biquarterly 36 (2019), no. 2, pp. 134–155，所引 arXiv 第 9 版日期为 2020 年 3 月 2 日。PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与 identity.json 和实现回执一致。第 17 页的纸面页码也是 17。该页 4.11 的日期、共用定义、两个小问和附注与固定文本及 source-item.json 相符。固定全文目录中的 proved 记录定位到第 12 页的 3.9 循环互素排列题。 https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=17\n\n按实现回执中 source_number 为 4.11(i) 的条目核对其指向的 4.11-i.publication.json。该发布正文的 SHA-256 为 77c41c280fb66100cbfda3896ab22f3582e3ec64ef5a85072da217ff75f5b21e，与回执一致。实际登记取自 admin-current.json，registered-context.json 的 body 与它相同。永久题号为 L4H-20261215-032802-905F-PartitionNumberSumDivisibility，内部记录为 6b20b3c2de896e54160f905f。登记修订与发布修订均为 1。coordinates.json、review-context.json 与 review-entry.original.json 的来源修订、目标摘要和状态相符，来源审核状态为 awaiting_review。登记解码所得 leanStatement 与冻结 Target.lean 的 UTF-8 字节完全一致，含末尾换行。重算目标 SHA-256 为 2bf283dba87e49fc0055f7bb3c29891cf51d3af6ae93bdee19646a65052cb5e9。\n\n冻结 README 第 1、5、9、13 行逐字对应实际登记的英文题名、题面、出处和假设。这些字段及双语题名、题面、出处和假设与保存的发布正文一致。中文题面依次写出“对每个正整数 $m$，存在正整数 $n$”及相同的整除公式，中文假设明确正部件、允许重复、忽略次序。中英均用证明或否证表达原猜想的待判定命题。第 17 行起的文字是通用证明工作区说明。 https://arxiv.org/pdf/1309.1679v9#page=17\n\n从原文到 Lean，给定正自然数 m 后把它视作原文的正整数，取原文给出的正见证 n 并转回正自然数。原文的无序分拆与和为指标的正部件多重集一一对应，因此两处计数保持相等。令 a=m+n、b=p(m)+p(n)，因 a≥2 且 b≥2，整数等式 b=a·q 中的 q 必为正整数，故可取自然数乘数。反向把 m、见证 n 与自然数乘数嵌入整数，原式即成立。两款各自在给定 m 后选 n。第 (ii) 款使用 p(mn)。同取 m=n=1 时，第 (i) 款的 2∣2 成立，第 (ii) 款的 2∣1 失败。第 (i) 款的条件由正性和第 (i) 款的整除式给全。 https://arxiv.org/pdf/1309.1679v9#page=17\n\n实际登记的三条 references 与保存的发布正文逐字段一致。主引文的 role 为 original-conjecture，origin.proposers 为 Zhi-Wei Sun，year 为 2014，sourceYear 为 2020，两个语言的定位均为第 4 节第 17 页的 4.11(i)。第二条是同页 Remark 4.11 第 (i) 款算例的背景引文，第三条是参考文献 [10] 所列的孙智伟 OEIS A248143 数据引文。两条均以中英文给出处与定位，且只带普通引文所需字段。附注并列 A248143 与 A248144，参考文献 [10] 将两条序列均署给孙智伟。已保存的 A248143 引文由论文内部的引文核对。 https://arxiv.org/pdf/1309.1679v9#page=17 https://arxiv.org/pdf/1309.1679v9#page=18\n\n附注中第一个算例的 p(5)+p(13)=7+101=108，且 108=(5+13)×6，实际登记的 priorCredit 据此将 m=5 的见证归给孙智伟。第二个算例给出 p(6·14)=26543660=20×1327183，验证第 (ii) 款的一个输入。实际登记类别为 open-question，形式标签为 conjecture，来源标签为 research-paper，主题及双语标签为 number-theory（数论）和 combinatorics（组合数学）。固定论文将该命题列为猜想并以一个实例说明第 (i) 款。数论标签对应整除问题，组合数学标签对应无序分拆计数。审核判定基于固定材料的静态对照。 https://arxiv.org/pdf/1309.1679v9#page=17",
+  "source_digest": "aa7049ee369511b2c40b3e7c6bd1a9894d5f346d594cf1189a28ab98f98e1412",
+  "target_id": "proposition"
+}
