@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2bf283dba87e49fc0055f7bb3c29891cf51d3af6ae93bdee19646a65052cb5e9",
-      "source": {
-        "revision": "08a0eace06bf71518db5b5706a6cd9afe009ea60",
-        "path": "README.md",
-        "sha256": "aa7049ee369511b2c40b3e7c6bd1a9894d5f346d594cf1189a28ab98f98e1412",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "arXiv v9, Section 4, p. 17, Conjecture 4.11(i), posed 2 October 2014",
-        "prior_credit": "Zhi-Wei Sun posed the conjecture on 2 October 2014 and gave a witness for input 5 in Remark 4.11."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove that for every positive integer $m$ there is a positive integer $n$ such that $(m+n)\\mid\\bigl(p(m)+p(n)\\bigr)$.",
@@ -35,7 +23,43 @@
           "title": "分拆数之和的整除性（孙智伟猜想 4.11(i)）",
           "value": "该猜想询问给定任意正整数作为第一个自变量时，能否使两个分拆数之和被相应自变量之和整除。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=0 时正性前提为假，n=0 不能满足正性合取。计数函数可取参数 0，但整除结论只在正参数上提出义务。m=n=1 合法，p(1)+p(1)=2。",
+        "correspondence": {
+          "conclusion": "每个正整数 m 都存在正整数 n，使两个分拆数之和 p(m)+p(n) 被输入之和 m+n 整除。",
+          "correspondence": "README 第 5 行与登记中英文题面保留先全称再存在的顺序及整除方向。第 13 行与两种语言的定义一致。Target 第 4–5 行定义 p，第 8–9 行给出带正性条件的量词和整除式。",
+          "definitions": "Nat.Partition k 用多重集表示部件，要求每个部件为正且部件总和为 k。Fintype.card 取全部这类分拆的个数，得到原文 p(k)。",
+          "hypotheses": "m 是任意正整数。对每个 m 选取的见证 n 也须为正。p 由共用引子确定。",
+          "reviewer": "site-review-ypJvc6Vb_drCFNuz-cqILWSsGdgdloUXuInfdB-8H58",
+          "scope": "第 (i) 款是闭合的全称存在命题，使用 4.11 引子中的定义。第 (ii) 款重新量化 m 和 n 并检验 (m+n)∣p(mn)。附注为两款各给一组算例。 https://arxiv.org/pdf/1309.1679v9#page=17",
+          "source_statement": "固定 arXiv:1309.1679v9 第 4 节第 17 页给出孙智伟于 2014 年 10 月 2 日提出的 Conjecture 4.11。第 (i) 款的整句为 “For any m ∈ Z⁺, there is a positive integer n such that m + n divides p(m) + p(n).” 同一条目的引子规定 p(k) 为正整数 k 的无序正部件分拆数，允许部件重复。 https://arxiv.org/pdf/1309.1679v9#page=17"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 Nat.Partition 的 Fintype 实例、Fintype.card、自然数严格序、加法和整除。乘法用于解释整除所要求的倍数。",
+        "domains": "正整数借助 ℕ 上的 0<m 与 0<n 表示。分拆个数及两个和取自然数值。因为除数和被除数均为正，自然数整除等价于同值整数的整除。",
+        "evidence": {
+          "audit_sha256": "2770f686d0eda51b9aa6e0250401d7cbbd2d4da02878300e27c2a4e126fff929",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9a4ae3e79a67e60f39917930f7a452e6587bc84523dab83b29c9e0bca8948b8"
+        },
+        "nonvacuity": "每个正整数 k 的单部件分拆 {k} 使 p(k)≥1。取 m=n=1 得到 2∣2。原文例取 m=5、n=13，得到 18∣108。 https://arxiv.org/pdf/1309.1679v9#page=17",
+        "preparer": "site-publication-08a0eace06bf71518db5b5706a6cd9afe009ea60",
+        "reviewer": "site-review-ypJvc6Vb_drCFNuz-cqILWSsGdgdloUXuInfdB-8H58",
+        "source_sha256": "aa7049ee369511b2c40b3e7c6bd1a9894d5f346d594cf1189a28ab98f98e1412",
+        "target_digest": "2bf283dba87e49fc0055f7bb3c29891cf51d3af6ae93bdee19646a65052cb5e9"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "arXiv v9, Section 4, p. 17, Conjecture 4.11(i), posed 2 October 2014",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture on 2 October 2014 and gave a witness for input 5 in Remark 4.11.",
+        "revision": "08a0eace06bf71518db5b5706a6cd9afe009ea60",
+        "sha256": "aa7049ee369511b2c40b3e7c6bd1a9894d5f346d594cf1189a28ab98f98e1412"
+      },
+      "state": "ready",
+      "target_digest": "2bf283dba87e49fc0055f7bb3c29891cf51d3af6ae93bdee19646a65052cb5e9"
     }
   }
 }
