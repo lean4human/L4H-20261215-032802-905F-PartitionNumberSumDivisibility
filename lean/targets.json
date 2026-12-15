@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032802-905F-PartitionNumberSumDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2bf283dba87e49fc0055f7bb3c29891cf51d3af6ae93bdee19646a65052cb5e9",
+      "source": {
+        "revision": "08a0eace06bf71518db5b5706a6cd9afe009ea60",
+        "path": "README.md",
+        "sha256": "aa7049ee369511b2c40b3e7c6bd1a9894d5f346d594cf1189a28ab98f98e1412",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "arXiv v9, Section 4, p. 17, Conjecture 4.11(i), posed 2 October 2014",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture on 2 October 2014 and gave a witness for input 5 in Remark 4.11."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every positive integer $m$ there is a positive integer $n$ such that $(m+n)\\mid\\bigl(p(m)+p(n)\\bigr)$.",
+          "title": "Sun’s Conjecture 4.11(i) on divisibility of a sum of partition numbers",
+          "value": "The conjecture asks whether the sum of two partition numbers can be made divisible by the sum of their arguments for every choice of the first argument."
+        },
+        "zh": {
+          "statement": "证明或否证下列断言。对每个正整数 $m$，存在正整数 $n$，使得 $(m+n)\\mid\\bigl(p(m)+p(n)\\bigr)$。",
+          "title": "分拆数之和的整除性（孙智伟猜想 4.11(i)）",
+          "value": "该猜想询问给定任意正整数作为第一个自变量时，能否使两个分拆数之和被相应自变量之和整除。"
+        }
+      }
+    }
+  }
 }
